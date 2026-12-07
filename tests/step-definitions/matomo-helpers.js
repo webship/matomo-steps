@@ -190,7 +190,9 @@ async function submitSignIn(world, username, password) {
     page.waitForLoadState('domcontentloaded', { timeout: WAIT.page }).catch(() => {}),
     page.locator('#login_form_submit').click(),
   ]);
-  await settle(page);
+  // The form sends the browser on to the dashboard. A dashboard that keeps loading on a busy machine does not make the
+  // sign-in fail: the step that checks it reads the user the page names.
+  await settle(page).catch(() => {});
 }
 
 /** The message the sign-in form shows after a refusal, or ''. */
@@ -210,9 +212,11 @@ async function signInAs(world, handle) {
   await dropSession(world);
   const kept = sessions.get(handle);
   if (kept) {
+    // The session put back, checked on the reports' page by the user it names (a page that keeps loading on a busy
+    // machine does not make the check fail).
     await page.context().addCookies(kept);
-    await go(page, `${base(world)}/index.php?module=CoreHome&action=index&idSite=1&period=day&date=yesterday`);
-    if ((await whoAmI(page)) === user.username) { world.maSignedIn = handle; return; }
+    await go(page, `${base(world)}/index.php?module=CoreHome&action=index&idSite=1&period=day&date=yesterday`).catch(() => {});
+    if ((await until(() => whoAmI(page), WAIT.element)) === user.username) { world.maSignedIn = handle; return; }
     sessions.delete(handle);
     await dropSession(world);
   }

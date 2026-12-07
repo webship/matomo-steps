@@ -77,7 +77,7 @@ When(/^(?:I|we) add the goal "([^"]+)" for visits to pages whose URL contains "(
   const page = this.page;
   await h.go(page, MANAGE_GOALS(this));
   const add = page.getByRole('button', { name: /add a new goal/i }).or(page.locator('button, a.btn').filter({ hasText: /add a new goal/i })).first();
-  if (!(await add.isVisible().catch(() => false))) throw h.failure(page, 'The Manage Goals page offers no "Add a new goal".', { hint: 'Only an account with write access to the site adds goals.' });
+  if (!(await add.waitFor({ state: 'visible', timeout: h.WAIT.element }).then(() => true).catch(() => false))) throw h.failure(page, 'The Manage Goals page offers no "Add a new goal".', { hint: 'Only an account with write access to the site adds goals.' });
   await add.click();
   await page.locator('#goal_name').waitFor({ state: 'visible', timeout: h.WAIT.element });
   this.maMade.goals.add(name);
@@ -175,7 +175,7 @@ When(/^(?:I|we) add the website "([^"]+)" for the domain "([^"]+)"$/, async func
   const page = this.page;
   await h.go(page, WEBSITES(this));
   const add = page.locator('a.btn.addSite').first();
-  if (!(await add.isVisible().catch(() => false))) throw h.failure(page, 'The websites page offers no "Add a new measurable".', { hint: 'Only the superuser adds websites.' });
+  if (!(await add.waitFor({ state: 'visible', timeout: h.WAIT.element }).then(() => true).catch(() => false))) throw h.failure(page, 'The websites page offers no "Add a new measurable".', { hint: 'Only the superuser adds websites.' });
   await add.click();
   const kind = page.locator('.modal.open button, .modal.open .btn').filter({ hasText: /^\s*Website\s*$/i }).first();
   if (await kind.isVisible({ timeout: h.WAIT.element }).catch(() => false)) await kind.click();

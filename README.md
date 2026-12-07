@@ -209,7 +209,8 @@ when it fails.
   the same on every build. Run the suite on the day (UTC) the site was built; the next day, build it again.
 - **A visitor has a browser of its own**: the test-page steps open the pages in a browser context of the scenario that
   was never signed in, and that presents itself as the desktop browser it is (its user agent and client hints).
-- **Refuse sparingly**: the analytics blocks an address after many refused sign-ins.
+- **Refuse sparingly**: the analytics blocks an address after many refused sign-ins (each run refuses one on
+  purpose); `TIDY_ONLY=1` of the build script, or the Workspace tool's `--tidy`, unblocks it.
 
 ## What the analytics does that a suite meets
 

@@ -12,10 +12,10 @@ function home(world) {
   return `${h.base(world)}/index.php?module=CoreHome&action=index&idSite=1&period=day&date=yesterday`;
 }
 
-/** Make sure the page is one of the analytics' reporting pages (where the menu and the period selector are). */
+/** Make sure the page is one of the analytics' reporting pages: the period selector is theirs (its admin pages have a menu too). */
 async function onReports(world) {
   const page = world.page;
-  if (!(await page.locator('#secondNavBar').isVisible().catch(() => false))) await h.go(page, home(world));
+  if (!(await page.locator('#periodString').isVisible().catch(() => false))) await h.go(page, home(world));
 }
 
 /** The figure of a report by its title ("Visits", "Pageviews" …): its value as shown, or null. */

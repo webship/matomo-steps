@@ -8,7 +8,8 @@
 #
 #   SITE_DIR=<folder>   where the project goes (default: ../matomo-site beside the pack)
 #   COUNTS_ONLY=1       build nothing: print what the site holds, one count a line (a run must leave them as it found them)
-#   TIDY_ONLY=1         build nothing: put back what a run may change (the privacy settings, today's visits)
+#   TIDY_ONLY=1         build nothing: put back what a run may change (the privacy settings, today's visits, an address
+#                       blocked after refused sign-ins)
 #
 # The site answers at https://matomosteps.ddev.site (the test pages at /webship-test/), the address cucumber.js opens
 # by default.
@@ -43,6 +44,8 @@ for k, v in sorted(d.items()):
 fi
 if [ "${TIDY_ONLY:-}" = 1 ] ; then
   answers | site tidy
+  # The addresses the analytics blocked after refused sign-ins (each run refuses one on purpose).
+  ( cd "${SITE_DIR}" && ddev exec "cd /var/www/html/web && ./console login:unblock-blocked-ips" < /dev/null > /dev/null )
   exit 0
 fi
 
