@@ -6,6 +6,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-11
+
 ### Fixed
 
 - fix: [#3](https://github.com/webship/matomo-steps/issues/3) The nine phrases shared with the Umami pack are no longer ambiguous when both packs are loaded
@@ -16,5 +18,6 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 - feat: [#1](https://github.com/webship/matomo-steps/issues/1) Step definitions for the web analytics: sign-in, reports, visits log, goals, websites, privacy and tracking ([#2](https://github.com/webship/matomo-steps/pull/2))
 
-[Unreleased]: https://github.com/webship/matomo-steps/compare/v2.0.0...2.0.x
+[Unreleased]: https://github.com/webship/matomo-steps/compare/v2.0.1...2.0.x
+[2.0.1]: https://github.com/webship/matomo-steps/releases/tag/v2.0.1
 [2.0.0]: https://github.com/webship/matomo-steps/releases/tag/v2.0.0
