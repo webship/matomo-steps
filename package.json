@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/matomo-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for Matomo, the open-source web analytics, a pack for webship-js (Playwright and Cucumber): signing in and out and the refusal, the dashboard and its widgets, the reports (visitors, behaviour, acquisition, goals) and their figures, the visits log, the date range and segments, goals and websites, the IP anonymisation and the visitors' opt-out, and test pages whose visits the tracker records. What a scenario adds is removed at its end; a setting it changes is put back.",
   "main": "tests/step-definitions/matomo-helpers.js",
   "files": [
