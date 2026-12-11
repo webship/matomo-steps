@@ -303,6 +303,13 @@ After(async function () {
   });
 });
 
+// The steps this pack shares with the packs of other web analytics systems run this pack's implementation when the
+// site is this system: its tracker script answers at /matomo.js (web-analytics-shared.js).
+require('./web-analytics-shared').sharedSystem('matomo', async (world, address) => {
+  const response = await world.context.request.get(`${address}/matomo.js`, { failOnStatusCode: false, timeout: 10000 });
+  return response.status() === 200 && /matomo|piwik/i.test((await response.text()).slice(0, 4000));
+});
+
 module.exports = {
   WAIT, failure, friendly, hide, base, settings, resolveUser, escape, until, text, settle, go, closeAnnouncements,
   watchAnnouncements, whoAmI, dropSession, submitSignIn, signInMessage, signInAs, api, asManager,

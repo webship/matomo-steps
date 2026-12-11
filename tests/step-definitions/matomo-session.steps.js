@@ -8,6 +8,7 @@
 // pages that carry the tracking code, the opt-out).
 
 const { Given, When, Then } = require('@cucumber/cucumber');
+const shared = require('./web-analytics-shared').sharedKeywords('matomo', require('@cucumber/cucumber'));
 const h = require('./matomo-helpers');
 
 /**
@@ -97,6 +98,10 @@ Then(/^(I|we) should be logged in with the "([^"]*)" user$/, async function (pro
   }
 });
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { When } = shared;
 /**
  * Sign out of the web analytics: the sign-out icon of its top bar; the step waits until the sign-in form shows.
  *
@@ -119,7 +124,12 @@ When(/^(?:I|we) sign out of the web analytics$/, async function () {
   await page.locator('#login_form_login').waitFor({ state: 'visible', timeout: h.WAIT.request }).catch(() => {});
   this.maSignedIn = '';
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * The browser is signed out: the analytics' reports send it to the sign-in form, and no page names a user.
  *
@@ -139,7 +149,12 @@ Then(/^(?:I|we) should be signed out of the web analytics$/, async function () {
   const form = await page.locator('#login_form_login').isVisible().catch(() => false);
   if (who || !form) throw h.failure(page, `The web analytics still has a signed-in browser${who ? ` ("${who}")` : ''}.`, { hint: 'Sign out first: "When I sign out of the web analytics".' });
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * The web analytics refuses to sign in a user with a wrong password: its sign-in form stays, says so, and the page
  * names no user. The wrong password is made by the step (never a real one). The account must be one of the users
@@ -166,7 +181,12 @@ Then(/^the web analytics should refuse "([^"]+)" with a wrong password$/, async 
     throw h.failure(page, `The web analytics did not refuse "${login}" with a wrong password, as it should${who ? `: the page is signed in as "${who}"` : ''}.`, { hint: 'The sign-in form says "Wrong Username and password combination." for a wrong one.' });
   }
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * No request of the browser went anywhere but the site's own address during the scenario (no font, script, feed or
  * check of another site).
@@ -187,3 +207,4 @@ Then(/^the web analytics should make no outside requests$/, async function () {
     throw h.failure(this.page, `The browser sent requests outside the site: ${outside.slice(0, 5).join(', ')}${outside.length > 5 ? ` and ${outside.length - 5} more` : ''}`, { hint: 'Look at what the page loads from there; the site can be set to work offline (enable_internet_features = 0).' });
   }
 });
+}

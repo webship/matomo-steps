@@ -225,6 +225,34 @@ when it fails.
 - It counts a browser that calls itself headless (in its user agent or its client hints) as a bot: it answers its
   visits and records none. The visitor's browser of the pack presents itself as the desktop browser it is.
 
+## Phrases shared with other packs
+
+Nine phrases are the same in the packs of other web analytics systems (`@webship-js/matomo-steps` and
+`@webship-js/umami-steps`), so a feature reads the same whichever system it tests:
+
+- `When I sign out of the web analytics`
+- `Then I should be signed out of the web analytics`
+- `Then the web analytics should refuse "…" with a wrong password`
+- `Then the web analytics should make no outside requests`
+- `Then the web analytics should (not) list the website "…"`
+- `When I add the website "…" for the domain "…"`
+- `When I delete the website "…"`
+- `Then the tracking code of the website "…" should load the tracker`
+- `Then the web analytics should (not) offer "…"`
+
+Each pack carries the same `tests/step-definitions/web-analytics-shared.js`. A shared phrase is registered with
+Cucumber once, by the pack that loads first, and each pack adds its own implementation, so a project can load both
+packs with no ambiguous step. A shared step runs the implementation of the system the site is:
+
+1. `worldParameters.webAnalyticsSystem` in `cucumber.js` (`"matomo"` or `"umami"`), when it is set;
+2. else the only pack loaded;
+3. else the pack whose probe recognises the site at `launchUrl` (Matomo: `/matomo.js` is its tracker; Umami:
+   `/api/heartbeat` answers 200), asked once per address and run.
+
+A project that tests both systems runs each against its own `launchUrl` (a profile each). When the probes cannot tell,
+the step fails and asks for `webAnalyticsSystem`. In Cucumber's output a shared step's location is
+`web-analytics-shared.js`.
+
 ## Test users
 
 | Handle | Access | Used for |
