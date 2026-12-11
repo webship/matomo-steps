@@ -6,6 +6,7 @@
 // exact name, and a setting it changes is put back (matomo-helpers.js).
 
 const { When, Then } = require('@cucumber/cucumber');
+const shared = require('./web-analytics-shared').sharedKeywords('matomo', require('@cucumber/cucumber'));
 const h = require('./matomo-helpers');
 
 const MANAGE_GOALS = (world) => `${h.base(world)}/index.php?module=CoreHome&action=index&idSite=1&period=day&date=yesterday#?idSite=1&period=day&date=yesterday&category=Goals_Goals&subcategory=Goals_ManageGoals`;
@@ -158,6 +159,10 @@ async function websites(page) {
   })));
 }
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { When } = shared;
 /**
  * Add a website for a domain (Administration > Websites > Manage > Add a new measurable > Website); the step waits until
  * the analytics says it was created. The website is removed at the end of the scenario.
@@ -188,7 +193,12 @@ When(/^(?:I|we) add the website "([^"]+)" for the domain "([^"]+)"$/, async func
   const created = await h.until(async () => (await websites(page)).some((s) => s.name === name) && !(await page.locator('.site.editingSite').count()), h.WAIT.request);
   if (!created) throw h.failure(page, `The website "${name}" was not added.`, { hint: 'Check the form\'s messages: a name and a URL are needed.' });
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { When } = shared;
 /**
  * Delete a website from Administration > Websites > Manage, confirming with the account's password as the analytics
  * asks (deleting a website deletes its data).
@@ -211,7 +221,12 @@ When(/^(?:I|we) delete the website "([^"]+)"$/, async function (name) {
   await confirm(this);
   await h.until(async () => !(await websites(page)).some((s) => s.name === name), h.WAIT.request);
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * Administration > Websites > Manage lists a website of this name, or does not.
  *
@@ -232,7 +247,12 @@ Then(/^the web analytics should (not )?list the website "([^"]+)"$/, async funct
   const has = names.includes(name);
   if (has === Boolean(not)) throw h.failure(page, `The web analytics ${not ? 'still lists' : 'does not list'} the website "${name}"; it lists: ${names.join(', ') || 'none'}`, { hint: 'Check the name; an account sees the websites it may manage there.' });
 });
+}
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * The tracking code the analytics gives for a website (Administration > Websites > Tracking Code) loads its tracker
  * from this site, for that website's id.
@@ -267,6 +287,7 @@ Then(/^the tracking code of the website "([^"]+)" should load the tracker$/, asy
   }
   if (wrong.length) throw h.failure(page, `The tracking code of the website "${name}" does not load the tracker: ${wrong.join('; ')}.`, { hint: 'Read Administration > Websites > Tracking Code for that website.' });
 });
+}
 
 /** The IP mask chosen on the privacy page (bytes, 4 for "Fully mask"), or null when anonymisation is off. */
 async function ipMask(page) {
@@ -325,6 +346,10 @@ When(/^(?:I|we) mask ([1-4]) bytes? of visitors' IP addresses$/, async function 
   if (!saved) throw h.failure(page, 'The privacy settings were not saved: the analytics did not say "Settings updated.".', { hint: 'Only the superuser changes them.' });
 });
 
+// Shared with the other web analytics packs: registered once for all of them, and run for the system the
+// site is (web-analytics-shared.js).
+{
+const { Then } = shared;
 /**
  * The analytics offers this item to the signed-in account, or does not: a menu entry, a link or a button of the page
  * shown, by its text ("Manage Goals", "Add a new goal", "Administration" …).
@@ -346,3 +371,4 @@ Then(/^the web analytics should (not )?offer "([^"]+)"$/, async function (not, l
   const ok = not ? (await count()) === 0 : await h.until(async () => (await count()) > 0, h.WAIT.element);
   if (!ok) throw h.failure(page, not ? `The web analytics offers "${label}" to this account, as it should not.` : `The web analytics does not offer "${label}" here.`, { hint: 'Check what the account may do on the site: view, write or admin access.' });
 });
+}

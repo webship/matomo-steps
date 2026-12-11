@@ -6,6 +6,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Fixed
+
+- fix: [#3](https://github.com/webship/matomo-steps/issues/3) The nine phrases shared with the Umami pack are no longer ambiguous when both packs are loaded
+
 ## [2.0.0] - 2026-12-10
 
 ### Added
