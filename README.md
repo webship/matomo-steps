@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/matomo-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/matomo-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/matomo-steps) · [GitHub](https://github.com/webship/matomo-steps) · [Issues](https://github.com/webship/matomo-steps/issues) · [Changelog](https://github.com/webship/matomo-steps/blob/2.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-js/2.0.x/matomo-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Matomo, the open-source web analytics, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what a person does with the analytics of a website:
@@ -155,6 +159,16 @@ npx cucumber-js tests/features/goals.feature                  # one feature
 CUCUMBER_TAGS=@privacy npx cucumber-js                        # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/matomo-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-matomo`](https://webship.co/docs/webship-workspace/1.0.x/plugins/matomo) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-matomo#install).
+
 ## Steps
 
 Each step's JSDoc in [`tests/step-definitions/`](tests/step-definitions) gives five ways to write it and what it says
@@ -252,6 +266,18 @@ packs with no ambiguous step. A shared step runs the implementation of the syste
 A project that tests both systems runs each against its own `launchUrl` (a profile each). When the probes cannot tell,
 the step fails and asks for `webAnalyticsSystem`. In Cucumber's output a shared step's location is
 `web-analytics-shared.js`.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Matomo (the build makes them with its own tools).
+
+| User | Role in Matomo | What they can do |
+| --- | --- | --- |
+| `administrator` | Super User | Everything, all websites |
+| `editor` | Write access (website) | Reports, goals, annotations |
+| `viewer` | View access (website) | Reports only |
+
+Roles as Matomo documents them: https://matomo.org/faq/general/user-roles-in-matomo/
 
 ## Test users
 
